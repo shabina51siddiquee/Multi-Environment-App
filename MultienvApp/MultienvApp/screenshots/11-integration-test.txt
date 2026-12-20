@@ -1,0 +1,12 @@
+$ bash scripts/smoke-test.sh
+http://localhost:3000/                   HTTP 200
+http://localhost:3000/dev                HTTP 200
+http://localhost:3000/prod               HTTP 200
+http://localhost:3001/health             HTTP 200
+http://localhost:3002/health             HTTP 200
+http://localhost:3001/api/tickets        HTTP 200
+http://localhost:3002/api/tickets        HTTP 200
+http://localhost:3000/api/dev/tickets    HTTP 200
+http://localhost:3000/api/prod/tickets   HTTP 200
+Via proxy, dev reports:  "environment": "Development"
+Via proxy, prod reports: "environment": "Production"

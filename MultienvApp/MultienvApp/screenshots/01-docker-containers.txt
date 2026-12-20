@@ -1,0 +1,6 @@
+$ docker ps
+NAMES                        IMAGE                      STATUS                        PORTS
+multienvapp-prod-backend-1   multienvapp-prod-backend   Up 2 minutes (healthy)        0.0.0.0:3002->3002/tcp
+multienvapp-dev-backend-1    multienvapp-dev-backend    Up About a minute (healthy)   0.0.0.0:3001->3001/tcp
+multienvapp-frontend-1       multienvapp-frontend       Up About a minute (healthy)   80/tcp, 0.0.0.0:3000->3000/tcp
+multienvapp-mongo-1          mongo:7.0                  Up 4 minutes (healthy)        27017/tcp

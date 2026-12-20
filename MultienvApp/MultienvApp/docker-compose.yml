@@ -1,0 +1,63 @@
+services:
+  # Shared MongoDB server; dev and prod use separate databases (multienv_dev / multienv_prod).
+  # No port is published: only containers on multienv-net can reach it.
+  mongo:
+    image: mongo:7.0
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - multienv-net
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  dev-backend:
+    build: ./backend/dev
+    image: multienvapp-dev-backend
+    env_file: ./backend/dev/.env
+    ports:
+      - "3001:3001"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - multienv-net
+    restart: unless-stopped
+
+  prod-backend:
+    build: ./backend/prod
+    image: multienvapp-prod-backend
+    env_file: ./backend/prod/.env
+    ports:
+      - "3002:3002"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - multienv-net
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    image: multienvapp-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      dev-backend:
+        condition: service_healthy
+      prod-backend:
+        condition: service_healthy
+    networks:
+      - multienv-net
+    restart: unless-stopped
+
+networks:
+  multienv-net:
+    driver: bridge
+
+volumes:
+  mongo-data:

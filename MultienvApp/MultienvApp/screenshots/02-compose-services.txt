@@ -1,0 +1,6 @@
+$ docker compose ps
+NAME                         IMAGE                      COMMAND                  SERVICE        CREATED         STATUS                        PORTS
+multienvapp-dev-backend-1    multienvapp-dev-backend    "/bin/sh -c 'exec gu…"   dev-backend    2 minutes ago   Up About a minute (healthy)   0.0.0.0:3001->3001/tcp
+multienvapp-frontend-1       multienvapp-frontend       "/docker-entrypoint.…"   frontend       4 minutes ago   Up About a minute (healthy)   80/tcp, 0.0.0.0:3000->3000/tcp
+multienvapp-mongo-1          mongo:7.0                  "docker-entrypoint.s…"   mongo          4 minutes ago   Up 4 minutes (healthy)        27017/tcp
+multienvapp-prod-backend-1   multienvapp-prod-backend   "/bin/sh -c 'exec gu…"   prod-backend   2 minutes ago   Up 2 minutes (healthy)        0.0.0.0:3002->3002/tcp

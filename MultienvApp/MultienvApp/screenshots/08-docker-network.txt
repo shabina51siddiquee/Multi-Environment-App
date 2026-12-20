@@ -1,0 +1,10 @@
+$ docker network ls
+NETWORK ID     NAME                       DRIVER    SCOPE
+fdf587c1d443   multienvapp_multienv-net   bridge    local
+
+$ docker network inspect multienvapp_multienv-net (containers)
+multienvapp-prod-backend-1 172.19.0.4/16
+multienvapp-mongo-1 172.19.0.2/16
+multienvapp-dev-backend-1 172.19.0.3/16
+multienvapp-frontend-1 172.19.0.5/16
+

@@ -1,0 +1,11 @@
+Student Name: Shabina Naj 
+Project: Multi-Environment Application Deployment
+Deployment Status: Deployed and verified locally - all 4 containers (frontend, dev-backend, prod-backend, mongo) running and healthy; 24/24 tests passed (see docs/TESTING_REPORT.md)
+Deployment Method: Local Docker Compose
+Frontend URL: http://localhost:3000
+Development URL: http://localhost:3000/dev
+Production URL: http://localhost:3000/prod
+Development Backend Port: 3001
+Production Backend Port: 3002
+GitHub Repository: https://github.com/shabina51siddiquee/Multi-Environment-App.git
+Submission Date: 2026-12-20
